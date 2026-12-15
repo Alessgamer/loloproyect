@@ -1,8 +1,4 @@
-const PLAYLIST_URL = "http://108.175.13.7/playlist.m3u";
-const PROXIES = [
-  (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-  (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`
-];
+const PLAYLIST_URL = "/api/playlist";
 
 let items = [];
 let currentTab = "barca";
@@ -94,19 +90,11 @@ function parseM3U(text) {
 }
 
 async function fetchPlaylist(url) {
-  let lastErr = null;
-  for (const buildProxy of PROXIES) {
-    try {
-      const res = await fetch(buildProxy(url));
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      if (text.includes("#EXTINF") || text.includes("#EXTM3U")) return text;
-      throw new Error("Formato M3U no detectado");
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr || new Error("No se pudo conectar");
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const text = await res.text();
+  if (text.includes("#EXTINF") || text.includes("#EXTM3U")) return text;
+  throw new Error("Formato M3U no detectado");
 }
 
 function isBarcaItem(it) {
