@@ -13,7 +13,7 @@
         <div class="tv-icon">TV</div>
         <div class="brand-title">Lolo<span>IPTV</span></div>
       </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú de competiciones">Menú</button>
+      <div class="header-actions"><button class="header-reload" id="headerReloadBtn" aria-label="Recargar lista">↻</button><button class="menu-btn" id="menuBtn" aria-label="Abrir menú de competiciones">Menú</button></div>
     </header>
 
     <div class="search-box">
@@ -45,20 +45,11 @@
     <section id="menuSection" style="display:none;">
       <div class="section-header">
         <div class="section-title" id="menuSectionTitle">COMPETICIÓN</div>
-        <button class="comp-chip" id="clearGroupBtn" style="width:auto;padding:5px 10px;">Ver todo</button>
+        
       </div>
       <div class="menu-items-list" id="menuItemsList"></div>
     </section>
   </div>
-
-  <nav class="bottom-dock" aria-label="Navegación principal">
-    <div class="dock-tabs">
-      <button class="dock-btn active" data-tab="barca"><span class="dot-blue"></span> Barça</button>
-      <button class="dock-btn" data-tab="laliga">🏆 La Liga</button>
-      <button class="dock-btn" data-tab="deportes">⚽ Deportes</button>
-    </div>
-    <button class="dock-refresh" id="dockReloadBtn" title="Recargar">↻</button>
-  </nav>
 
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer">
