@@ -122,12 +122,28 @@ function isLaLigaPrimeraItem(it) {
 }
 
 function splitTeams(title) {
-  const clean = title.replace(/^p\d+\s*[-:]\s*/i, "").trim();
-  const parts = clean.split(/\s+vs\.?\s+|\s+-\s+/i);
+  // Primero separa los equipos; el título también puede incluir el canal
+  // y la competición antes del nombre del primer club.
+  const clean = String(title || "").trim();
+  const vsParts = clean.split(/\\s+vs\\.?\\s+/i);
+
+  if (vsParts.length >= 2) {
+    const home = vsParts[0]
+      .replace(/^.*?\\bP\\d+\\s*[-:]\\s*/i, "")
+      .replace(/^P\\d+\\s*[-:]\\s*/i, "")
+      .replace(/^(?:copa del rey|laliga|la liga|uefa champions league|champions league|europa league)\\s*:\\s*/i, "")
+      .trim();
+    const away = vsParts.slice(1).join(" vs ").trim();
+    return { home, away };
+  }
+
+  const parts = clean
+    .replace(/^P\\d+\\s*[-:]\\s*/i, "")
+    .split(/\\s+-\\s+/i);
   if (parts.length >= 2) {
     return { home: parts[0].trim(), away: parts[1].trim() };
   }
-  return { home: clean, away: "" };
+  return { home: clean.replace(/^P\\d+\\s*[-:]\\s*/i, "").trim(), away: "" };
 }
 
 function openStream(url) {
