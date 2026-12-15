@@ -109,7 +109,7 @@ function getStreamOptionLabel(item, index, duplicates) {
   const suffix = title.match(/\s+-\s+(Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN|Movistar(?:\s+Deportes)?|TNT Sports?)\s*$/i);
   if (suffix) return suffix[1].replace(/\s+/g, " ").trim();
   const channel = title.match(/^P\d+\s*[-:]/i);
-  if (channel) return duplicates > 1 ? channel[0].replace(/[-:]|\s/g,"").toUpperCase() + " · Opción " + (index + 1) : channel[0].replace(/[-:]|\s/g,"").toUpperCase();
+  if (channel) return channel[0].replace(/[-:]|\s/g,"").toUpperCase();
   return duplicates > 1 ? "Opción " + (index + 1) : "Ver transmisión";
 }
 function renderMatchOptions(alternatives) {
@@ -125,7 +125,7 @@ function renderMatchOptions(alternatives) {
     const count = (seen.get(base) || 0) + 1;
     seen.set(base, count);
     const label = counts.get(base) > 1 ? base + " · " + count : base;
-    return '<div class="stream-row option-row"><div class="stream-left"><div class="option-icon">▶</div><div style="min-width:0;"><div class="stream-title">' + esc(label) + '</div><div class="stream-sub">' + esc(item.group) + '</div></div></div><button class="play-circle" aria-label="Reproducir ' + esc(label) + '" data-stream-url="' + esc(item.url) + '">▶</button></div>';
+    return '<div class="stream-row option-row"><div class="stream-left"><div class="option-icon">▶</div><div style="min-width:0;"><div class="stream-title">' + esc(label) + '</div><div class="stream-sub">' + esc(item.group) + '</div></div></div><button class="play-circle" aria-label="Reproducir ' + esc(label) + '" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">▶</button></div>';
   }).join("");
   return '<section class="match-options"><div class="section-header"><div class="section-title">OTRAS OPCIONES DE ESTE PARTIDO</div><div class="section-meta">' + alternatives.length + ' canales</div></div><div class="options-list">' + rows + '</div></section>';
 }
