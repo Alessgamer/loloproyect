@@ -4,6 +4,7 @@ let items = [];
 let currentTab = "barca";
 let searchQuery = "";
 let selectedGroup = "";
+let nextBarcaMatch = null;
 
 const statusLine = document.getElementById("statusLine");
 const barcaSection = document.getElementById("barcaSection");
@@ -150,6 +151,29 @@ function openStream(url) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
+async function loadNextBarcaMatch() {
+  try {
+    const response = await fetch("/api/barca-next-match", { cache: "no-store" });
+    if (!response.ok) throw new Error("Calendario no disponible");
+    nextBarcaMatch = await response.json();
+  } catch (error) {
+    nextBarcaMatch = null;
+  }
+
+  if (!searchQuery && !selectedGroup && !items.some(isBarcaItem)) render();
+}
+
+function formatNextMatchDate(match) {
+  const date = new Date(`${match.date}T12:00:00`);
+  const dateLabel = date.toLocaleDateString("es-ES", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
+  const capitalizedDate = dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1);
+  return capitalizedDate + (match.time ? ` · ${match.time}` : " · Hora por confirmar");
+}
+
 function buildGroups(list) {
   const unique = [...new Set(list.map((i) => i.group).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
   groupsContainer.innerHTML = "";
@@ -272,15 +296,42 @@ function render() {
         ${renderMatchOptions(alternatives)}
       </article>
     `;
+  } else if (nextBarcaMatch) {
+    const dateLabel = formatNextMatchDate(nextBarcaMatch);
+    barcaSection.innerHTML = `
+      <article class="hero-card">
+        <div class="hero-live">
+          <span class="dot-blue"></span>
+          <span>PRÓXIMO PARTIDO DEL BARÇA</span>
+          <span class="dot-red"></span>
+        </div>
+        <div class="matchup-row">
+          <div>
+            ${renderTeamBadge(nextBarcaMatch.home, "crest-box")}
+            <div class="team-name">${esc(nextBarcaMatch.home)}</div>
+          </div>
+          <div class="vs-center">
+            <div class="vs-text">VS</div>
+            <div class="vs-sub">PRÓXIMO</div>
+          </div>
+          <div>
+            ${renderTeamBadge(nextBarcaMatch.away, "crest-box")}
+            <div class="team-name">${esc(nextBarcaMatch.away)}</div>
+          </div>
+        </div>
+        <div class="hero-comp">🏆 ${esc(nextBarcaMatch.competition || "Próximo encuentro")}</div>
+        <div style="text-align:center;font-size:.95rem;font-weight:800;color:#facc15;margin:8px 0 2px;">📅 ${esc(dateLabel)}</div>
+      </article>
+    `;
   } else {
     barcaSection.innerHTML = `
       <article class="hero-card">
         <div class="hero-live">
           <span class="dot-blue"></span>
-          <span>FC BARCELONA</span>
+          <span>PRÓXIMO PARTIDO DEL BARÇA</span>
           <span class="dot-red"></span>
         </div>
-        <div class="hero-comp">Sin partido del Barça en la lista activa ahora mismo.</div>
+        <div class="hero-comp">Consultando el calendario del Barça...</div>
       </article>
     `;
   }
@@ -342,9 +393,16 @@ async function loadPlaylist() {
     });
     buildGroups(items);
     statusLine.textContent = `Lista activa · ${items.length} canales/eventos`;
+    if (items.some(isBarcaItem)) {
+      nextBarcaMatch = null;
+    } else {
+      nextBarcaMatch = null;
+      loadNextBarcaMatch();
+    }
     render();
   } catch (err) {
     statusLine.textContent = `Sin conexión con la lista (${err.message})`;
+    if (!items.some(isBarcaItem)) loadNextBarcaMatch();
     render();
   }
 }
