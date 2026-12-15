@@ -175,7 +175,11 @@ function formatNextMatchDate(match) {
 }
 
 function buildGroups(list) {
-  const unique = [...new Set(list.map((i) => i.group).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  const unique = [...new Set(list.map((i) => i.group).filter(Boolean))].sort((a, b) => {
+    if (a === "Deportes") return -1;
+    if (b === "Deportes") return 1;
+    return a.localeCompare(b, "es");
+  });
   groupsContainer.innerHTML = "";
   unique.forEach((grp) => {
     const btn = document.createElement("button");
@@ -386,7 +390,7 @@ async function loadPlaylist() {
     const raw = await fetchPlaylist(PLAYLIST_URL);
     items = parseM3U(raw).filter(isSportsItem).map((item) => {
       const normalizedGroup = String(item.group || "").trim().replace(/\s+/g, " ");
-      if (/^(?:f[uú]tbol\s+)?(?:efl\s+cup|carabao(?:\s+cup)?)$/i.test(normalizedGroup)) {
+      if (/^(?:(?:f[uú]tbol)\s*[·-]\s*)?(?:efl\s+cup|carabao(?:\s+cup)?)$/i.test(normalizedGroup)) {
         item.group = "Carabao Cup";
       }
       return item;

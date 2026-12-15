@@ -68,9 +68,11 @@ function findLogoUrl(teamName = "", fallbackLogo = "") {
     }
   }
 
-  // Solo usa tvg-logo como alternativa si no hay escudo conocido.
-  if (fallbackLogo && /^https?:\/\//i.test(fallbackLogo)) {
-    return fallbackLogo;
+  // Los logos de canales vienen del servidor IPTV por HTTP. Se sirven mediante
+  // un endpoint propio para evitar que el navegador bloquee imágenes mixtas en HTTPS.
+  const channelLogo = String(fallbackLogo || "").match(/^https?:\/\/108\.175\.13\.7\/logo\/([a-z0-9._-]+\.(?:png|jpe?g|webp))$/i);
+  if (channelLogo) {
+    return `/api/channel-logo?file=${encodeURIComponent(channelLogo[1])}`;
   }
   return "";
 }
