@@ -45,10 +45,8 @@ function normalizeTeamName(name = "") {
 }
 
 function getInitials(name = "") {
-  const clean = String(name)
-    .replace(/^p\d+\s*[-:]\s*/i, "")
-    .replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ\s]/g, " ")
-    .trim();
+  // Ignora prefijos de tipo de club (CD, CF, FC, UD, etc.).
+  const clean = normalizeTeamName(name);
   const words = clean.split(/\s+/).filter(Boolean);
   if (!words.length) return "TV";
   if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
