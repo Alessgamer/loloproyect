@@ -7,6 +7,7 @@ const TEAM_LOGOS = {
   barca: "https://crests.football-data.org/81.png",
   "real madrid": "https://crests.football-data.org/86.png",
   "atletico madrid": "https://crests.football-data.org/78.png",
+  "atletico de madrid": "https://crests.football-data.org/78.png",
   atletico: "https://crests.football-data.org/78.png",
   "athletic club": "https://crests.football-data.org/77.png",
   athletic: "https://crests.football-data.org/77.png",
@@ -53,20 +54,23 @@ function getInitials(name = "") {
 }
 
 function findLogoUrl(teamName = "", fallbackLogo = "") {
-  if (fallbackLogo && /^https?:\/\//i.test(fallbackLogo)) {
-    return fallbackLogo;
+  const normalized = normalizeTeamName(teamName);
+
+  // Primero busca el escudo real del equipo: tvg-logo suele ser el logo
+  // del canal o del evento y no debe sustituir al escudo del club.
+  if (normalized) {
+    const aliases = Object.keys(TEAM_LOGOS).sort((a, b) => b.length - a.length);
+    for (const alias of aliases) {
+      const key = normalizeTeamName(alias);
+      if (normalized === key || normalized.includes(key)) {
+        return TEAM_LOGOS[alias];
+      }
+    }
   }
 
-  const normalized = normalizeTeamName(teamName);
-  if (!normalized) return "";
-
-  // Prioriza los nombres más específicos para evitar coincidencias ambiguas.
-  const aliases = Object.keys(TEAM_LOGOS).sort((a, b) => b.length - a.length);
-  for (const alias of aliases) {
-    const key = normalizeTeamName(alias);
-    if (normalized === key || normalized.includes(key)) {
-      return TEAM_LOGOS[alias];
-    }
+  // Solo usa tvg-logo como alternativa si no hay escudo conocido.
+  if (fallbackLogo && /^https?:\/\//i.test(fallbackLogo)) {
+    return fallbackLogo;
   }
   return "";
 }
