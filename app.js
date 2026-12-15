@@ -107,8 +107,15 @@ function isLaLigaPrimeraItem(it) {
   return txt.includes("laliga") || txt.includes("la liga") || txt.includes("primera division") || txt.includes("primera división");
 }
 
+function cleanMatchTitle(title) {
+  return String(title || "")
+    .replace(/^[^\p{L}\p{N}]+/u, "")
+    .replace(/^P\d+\s*[-:]\s*/i, "")
+    .replace(/\s+-\s+(?:Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN|Movistar(?:\s+Deportes)?|TNT Sports?)\s*$/i, "")
+    .trim();
+}
 function splitTeams(title) {
-  const clean = String(title || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/^P\d+\s*[-:]\s*/i, "").trim();
+  const clean = cleanMatchTitle(title);
   const parts = clean.split(/\s+vs\.?\s+/i);
   if (parts.length < 2) return { home: clean, away: "" };
   const home = parts[0].replace(/^(?:copa del rey|laliga|la liga|uefa champions league|champions league|europa league)\s*:\s*/i, "").trim();
@@ -117,15 +124,10 @@ function splitTeams(title) {
 }
 function getFixtureKey(item) {
   const teams = splitTeams(item.title);
-  return teams.home && teams.away ? normalizeTeamName(teams.home) + "|" + normalizeTeamName(teams.away) : "";
+  return teams.home && teams.away ? normalizeTeamName(teams.home) + "|" + normalizeTeamName(teams.away) : normalizeTeamName(cleanMatchTitle(item.title));
 }
-function getStreamOptionLabel(item, index, duplicates) {
-  const title = String(item.title || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
-  const suffix = title.match(/\s+-\s+(Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN|Movistar(?:\s+Deportes)?|TNT Sports?)\s*$/i);
-  if (suffix) return suffix[1].replace(/\s+/g, " ").trim();
-  const channel = title.match(/^P\d+\s*[-:]/i);
-  if (channel) return channel[0].replace(/[-:]|\s/g,"").toUpperCase();
-  return duplicates > 1 ? "Opción " + (index + 1) : "Ver transmisión";
+function getStreamOptionLabel(item, index, total) {
+  return total > 1 ? "P" + (index + 2) : "Ver transmisión";
 }
 function renderMatchOptions(alternatives) {
   if (!alternatives.length) return "";
@@ -136,10 +138,7 @@ function renderMatchOptions(alternatives) {
   });
   const seen = new Map();
   const rows = alternatives.map((item, index) => {
-    const base = getStreamOptionLabel(item, index, alternatives.length);
-    const count = (seen.get(base) || 0) + 1;
-    seen.set(base, count);
-    const label = counts.get(base) > 1 ? base + " · " + count : base;
+    const label = getStreamOptionLabel(item, index, alternatives.length);
     return '<div class="stream-row option-row"><div class="stream-left"><div class="option-icon">▶</div><div style="min-width:0;"><div class="stream-title">' + esc(label) + '</div><div class="stream-sub">' + esc(item.group) + '</div></div></div><button class="play-circle" aria-label="Reproducir ' + esc(label) + '" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">▶</button></div>';
   }).join("");
   return '<section class="match-options"><div class="section-header"><div class="section-title">OTRAS OPCIONES DE ESTE PARTIDO</div><div class="section-meta">' + alternatives.length + ' canales</div></div><div class="options-list">' + rows + '</div></section>';
@@ -176,10 +175,46 @@ function buildGroups(list) {
   };
 }
 
+function renderFixtureRows(list) {
+  const fixtures = new Map();
+  list.forEach((item) => {
+    const key = getFixtureKey(item) || item.url;
+    if (!fixtures.has(key)) fixtures.set(key, []);
+    fixtures.get(key).push(item);
+  });
+  return [...fixtures.values()].map((streams) => {
+    const first = streams[0];
+    const title = cleanMatchTitle(first.title);
+    const teams = splitTeams(title);
+    const options = streams.length > 1
+      ? '<div class="stream-sub">' + streams.length + ' opciones disponibles</div>' +
+        streams.map((item, index) => '<button class="comp-chip" style="width:auto;margin:5px 5px 0 0;" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">P' + (index + 1) + '</button>').join("")
+      : '';
+    return '<div class="stream-row"><div class="stream-left">' +
+      renderTeamBadge(teams.home || title, "row-thumb", first.logo) +
+      '<div style="min-width:0;"><div class="stream-title">' + esc(title) + '</div>' +
+      '<div class="stream-sub">' + esc(first.group) + '</div>' + options +
+      '</div></div>' +
+      (streams.length === 1 ? '<button class="play-circle" aria-label="Reproducir" data-stream-url="' + esc(first.url) + '" onclick="openStream(this.dataset.streamUrl)">▶</button>' : '') +
+      '</div>';
+  }).join("");
+}
+
 function render() {
   const bySearch = searchQuery
-    ? items.filter((it) => `${it.title} ${it.group}`.toLowerCase().includes(searchQuery))
+    ? items.filter((it) => `${cleanMatchTitle(it.title)} ${it.group}`.toLowerCase().includes(searchQuery))
     : items;
+
+  if (searchQuery) {
+    barcaSection.style.display = "none";
+    laligaSection.style.display = "none";
+    menuSection.style.display = "block";
+    menuSectionTitle.textContent = "RESULTADOS DE BÚSQUEDA";
+    menuItemsList.innerHTML = bySearch.length
+      ? renderFixtureRows(bySearch)
+      : '<div class="empty-state">No se encontraron partidos ni canales.</div>';
+    return;
+  }
 
   if (selectedGroup) {
     barcaSection.style.display = "none";
@@ -188,25 +223,9 @@ function render() {
     menuSectionTitle.textContent = `🏆 ${selectedGroup.toUpperCase()}`;
 
     const groupItems = bySearch.filter((it) => it.group === selectedGroup);
-    if (!groupItems.length) {
-      menuItemsList.innerHTML = `<div class="empty-state">No hay eventos disponibles en esta competición.</div>`;
-    } else {
-      menuItemsList.innerHTML = groupItems.map((ev) => {
-        const t = splitTeams(ev.title);
-        return `
-          <div class="stream-row">
-            <div class="stream-left">
-              ${renderTeamBadge(t.home || ev.title, "row-thumb", ev.logo)}
-              <div style="min-width:0;">
-                <div class="stream-title">${esc(ev.title)}</div>
-                <div class="stream-sub">${esc(ev.group)}</div>
-              </div>
-            </div>
-            <button class="play-circle" aria-label="Reproducir" onclick="openStream('${escJs(ev.url)}')">▶</button>
-          </div>
-        `;
-      }).join("");
-    }
+    menuItemsList.innerHTML = groupItems.length
+      ? renderFixtureRows(groupItems)
+      : '<div class="empty-state">No hay eventos disponibles en esta competición.</div>';
     return;
   }
 
@@ -309,7 +328,10 @@ async function loadPlaylist() {
   statusLine.textContent = "Cargando lista...";
   try {
     const raw = await fetchPlaylist(PLAYLIST_URL);
-    items = parseM3U(raw).filter(isSportsItem);
+    items = parseM3U(raw).filter(isSportsItem).map((item) => {
+      if (/^(?:efl cup|carabao cup)$/i.test(item.group)) item.group = "Carabao Cup";
+      return item;
+    });
     buildGroups(items);
     statusLine.textContent = `Lista activa · ${items.length} canales/eventos`;
     render();
