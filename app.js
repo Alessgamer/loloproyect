@@ -80,6 +80,21 @@ async function fetchPlaylist(url) {
   throw new Error("Formato M3U no detectado");
 }
 
+function isSportsItem(it) {
+  const group = String(it.group || "").toLowerCase();
+  const title = String(it.title || "").toLowerCase();
+  const url = String(it.url || "").toLowerCase();
+
+  // Evita que películas y episodios entren aunque la lista los mezcle
+  // con canales o categorías de otro tipo.
+  if (/\/(?:movie|series)\//i.test(url)) return false;
+  if (/^(?:pel[ií]culas?|series|animes?)(?:\s|·|$)/i.test(group)) return false;
+
+  // Conserva canales deportivos y categorías de eventos deportivos.
+  const sportsGroup = /deportes|f[uú]tbol|b[aá]squet|basket|nba|hockey|nhl|tenis|motor|f1|f[oó]rmula|rugby|boxeo|mma|ufc|golf|b[eé]isbol|voleibol|volleyball|esports|e-sports|efl cup|^otros$/i;
+  return sportsGroup.test(group) || sportsGroup.test(title);
+}
+
 function isBarcaItem(it) {
   const txt = `${it.title} ${it.group}`.toLowerCase();
   return txt.includes("barça") || txt.includes("barca") || txt.includes("fc barcelona") || txt.includes("barcelona");
@@ -294,7 +309,7 @@ async function loadPlaylist() {
   statusLine.textContent = "Cargando lista...";
   try {
     const raw = await fetchPlaylist(PLAYLIST_URL);
-    items = parseM3U(raw);
+    items = parseM3U(raw).filter(isSportsItem);
     buildGroups(items);
     statusLine.textContent = `Lista activa · ${items.length} canales/eventos`;
     render();
