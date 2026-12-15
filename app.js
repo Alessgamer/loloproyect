@@ -131,12 +131,6 @@ function getStreamOptionLabel(item, index, total) {
 }
 function renderMatchOptions(alternatives) {
   if (!alternatives.length) return "";
-  const counts = new Map();
-  alternatives.forEach((item) => {
-    const label = getStreamOptionLabel(item, 0, 1);
-    counts.set(label, (counts.get(label) || 0) + 1);
-  });
-  const seen = new Map();
   const rows = alternatives.map((item, index) => {
     const label = getStreamOptionLabel(item, index, alternatives.length);
     return '<div class="stream-row option-row"><div class="stream-left"><div class="option-icon">▶</div><div style="min-width:0;"><div class="stream-title">' + esc(label) + '</div><div class="stream-sub">' + esc(item.group) + '</div></div></div><button class="play-circle" aria-label="Reproducir ' + esc(label) + '" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">▶</button></div>';
@@ -263,7 +257,7 @@ function render() {
           </div>
         </div>
         <div class="hero-comp">🏆 ${esc(heroMatch.group)} · ${esc(heroMatch.title)}</div>
-        <button class="btn-gold-wide" onclick="openStream('${escJs(heroMatch.url)}')">▶ VER PARTIDO EN DIRECTO</button>
+        <button class="btn-gold-wide" onclick="openStream('${escJs(heroMatch.url)}')">▶ ${alternatives.length ? "VER PARTIDO · P1" : "VER PARTIDO EN DIRECTO"}</button>
         ${renderMatchOptions(alternatives)}
       </article>
     `;
