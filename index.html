@@ -15,8 +15,6 @@
       --gold-border: rgba(234, 179, 8, 0.42);
       --text: #f8fafc;
       --muted: #9ca3af;
-      --barca-blue: #0f296a;
-      --barca-red: #6d1328;
     }
 
     * {
@@ -81,50 +79,26 @@
       font-weight: 700;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .top-btn {
-      background: transparent;
-      border: none;
+    .menu-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--gold-border);
       color: var(--gold);
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.72rem;
-      font-weight: 600;
     }
 
-    .top-btn svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .avatar-pill {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #2b2616, #141418);
-      border: 1.5px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
+    .menu-btn:active {
+      background: var(--gold-soft);
     }
 
     /* Buscador */
     .search-box {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .search-box svg {
@@ -159,6 +133,12 @@
       box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.15);
     }
 
+    .section-meta {
+      font-size: 0.76rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
     /* Banner destacado Barça */
     .hero-card {
       position: relative;
@@ -187,6 +167,7 @@
       height: 10px;
       border-radius: 999px;
       background: #3b82f6;
+      flex-shrink: 0;
     }
 
     .dot-red {
@@ -195,6 +176,7 @@
       border-radius: 999px;
       background: #ef4444;
       box-shadow: 0 0 8px #ef4444;
+      flex-shrink: 0;
     }
 
     .matchup-row {
@@ -205,18 +187,26 @@
       text-align: center;
     }
 
-    .team-crest {
-      width: 58px;
-      height: 58px;
+    .crest-box {
+      width: 62px;
+      height: 62px;
       margin: 0 auto 6px;
       border-radius: 999px;
-      background: rgba(10, 12, 18, 0.72);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 12, 18, 0.82);
+      border: 1.5px solid rgba(250, 204, 21, 0.48);
       display: grid;
       place-items: center;
+      overflow: hidden;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--gold-bright);
+    }
+
+    .crest-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
     }
 
     .team-name {
@@ -289,12 +279,6 @@
       gap: 7px;
     }
 
-    .section-meta {
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
     /* Grid de La Liga */
     .laliga-grid {
       display: grid;
@@ -322,17 +306,25 @@
     }
 
     .mini-crest {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       margin: 0 auto 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.3);
       display: grid;
       place-items: center;
+      overflow: hidden;
       font-size: 0.72rem;
       font-weight: 800;
       color: var(--gold);
+    }
+
+    .mini-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
     }
 
     .mini-name {
@@ -375,14 +367,14 @@
       cursor: pointer;
     }
 
-    /* Lista Otros Deportes */
-    .sports-list {
+    /* Lista cuando se filtra desde el Menú */
+    .menu-items-list {
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .sport-row {
+    .stream-row {
       background: var(--surface);
       border: 1px solid rgba(234, 179, 8, 0.25);
       border-radius: 14px;
@@ -393,25 +385,36 @@
       gap: 10px;
     }
 
-    .sport-left {
+    .stream-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .sport-emoji {
-      width: 28px;
-      height: 28px;
+    .row-thumb {
+      width: 38px;
+      height: 38px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(250, 204, 21, 0.28);
       display: grid;
       place-items: center;
+      overflow: hidden;
       flex-shrink: 0;
-      font-size: 0.95rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
     }
 
-    .sport-title {
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    .stream-title {
       font-size: 0.88rem;
       font-weight: 700;
       white-space: nowrap;
@@ -419,7 +422,7 @@
       text-overflow: ellipsis;
     }
 
-    .sport-sub {
+    .stream-sub {
       font-size: 0.72rem;
       color: var(--muted);
       white-space: nowrap;
@@ -428,14 +431,14 @@
     }
 
     .play-circle {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       border: none;
       background: var(--gold);
       color: #111111;
       font-weight: 900;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       cursor: pointer;
       flex-shrink: 0;
       display: grid;
@@ -514,7 +517,7 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
     }
 
-    /* Drawer lateral para "Mi TV" / competiciones */
+    /* Drawer lateral Menú */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -587,18 +590,7 @@
         <div class="brand-title">Lolo<span>IPTV</span></div>
       </div>
 
-      <div class="top-actions">
-        <button class="top-btn" id="topReloadBtn" title="Actualizar lista">
-          <svg viewBox="0 0 24 24">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-            <polyline points="21 3 21 9 15 9" />
-          </svg>
-        </button>
-        <button class="top-btn" id="miTvBtn" aria-label="Abrir Mi TV y competiciones">
-          <div class="avatar-pill">👴🏻</div>
-          <span>Mi TV</span>
-        </button>
-      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú de competiciones">Menú</button>
     </header>
 
     <div class="search-box">
@@ -629,13 +621,13 @@
       <div class="laliga-grid" id="laligaGrid"></div>
     </section>
 
-    <!-- Otros deportes -->
-    <section id="sportsSection">
+    <!-- Resultados al elegir una competición desde el Menú -->
+    <section id="menuSection" style="display:none;">
       <div class="section-header">
-        <div class="section-title">🏆 OTROS DEPORTES</div>
-        <div class="section-meta" id="activeGroupLabel"></div>
+        <div class="section-title" id="menuSectionTitle">COMPETICIÓN</div>
+        <button class="comp-chip" id="clearGroupBtn" style="width:auto;padding:5px 10px;">Ver todo</button>
       </div>
-      <div class="sports-list" id="sportsList"></div>
+      <div class="menu-items-list" id="menuItemsList"></div>
     </section>
   </div>
 
@@ -649,11 +641,11 @@
     <button class="dock-refresh" id="dockReloadBtn" title="Recargar">↻</button>
   </nav>
 
-  <!-- Panel lateral Mi TV / Competiciones -->
+  <!-- Panel lateral Menú -->
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-title">
-      <span>Mi TV · Competiciones</span>
+      <span>Menú · Competiciones</span>
       <button id="closeDrawerBtn" style="background:none;border:none;color:var(--gold);font-size:1.1rem;cursor:pointer;">✕</button>
     </div>
     <button class="comp-chip active" data-group="">Todas las competiciones</button>
@@ -663,10 +655,31 @@
   <script>
     const PLAYLIST_URL = "http://108.175.13.7/playlist.m3u";
 
-    // Coloca aquí tus proxies propios que ya te funcionaron en Bolt
     const PROXIES = [
       (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
       (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`
+    ];
+
+    // Escudos automáticos por nombre de equipo (puedes añadir más cuando quieras)
+    const TEAM_LOGOS = [
+      { keys: ["barcelona", "barça", "barca", "fcb"], logo: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" },
+      { keys: ["real madrid", "madrid"], logo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" },
+      { keys: ["atletico", "atlético", "atleti"], logo: "https://upload.wikimedia.org/wikipedia/en/f/f9/Atletico_Madrid_2024_logo.svg" },
+      { keys: ["athletic", "bilbao"], logo: "https://upload.wikimedia.org/wikipedia/en/9/98/Athletic_Club_logo.svg" },
+      { keys: ["betis", "real betis"], logo: "https://upload.wikimedia.org/wikipedia/en/1/13/Real_betis_logo.svg" },
+      { keys: ["villarreal"], logo: "https://upload.wikimedia.org/wikipedia/en/7/70/Villarreal_CF_logo.svg" },
+      { keys: ["sevilla"], logo: "https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg" },
+      { keys: ["real sociedad"], logo: "https://upload.wikimedia.org/wikipedia/en/f/f1/Real_Sociedad_logo.svg" },
+      { keys: ["valencia"], logo: "https://upload.wikimedia.org/wikipedia/en/c/ce/Valenciacf.svg" },
+      { keys: ["girona"], logo: "https://upload.wikimedia.org/wikipedia/en/9/90/For_Girona_FC.svg" },
+      { keys: ["osasuna"], logo: "https://upload.wikimedia.org/wikipedia/en/a/a2/CA_Osasuna_logo.svg" },
+      { keys: ["celta"], logo: "https://upload.wikimedia.org/wikipedia/en/1/12/RC_Celta_de_Vigo_logo.svg" },
+      { keys: ["getafe"], logo: "https://upload.wikimedia.org/wikipedia/en/4/46/Getafe_CF_%28logo%29.svg" },
+      { keys: ["mallorca"], logo: "https://upload.wikimedia.org/wikipedia/en/e/e0/Rcd_mallorca.svg" },
+      { keys: ["alaves", "alavés"], logo: "https://upload.wikimedia.org/wikipedia/en/f/f8/Deportivo_Alaves_logo_%282020%29.svg" },
+      { keys: ["espanyol"], logo: "https://upload.wikimedia.org/wikipedia/en/d/d6/Rcd_espanyol_logo.svg" },
+      { keys: ["rayo", "vallecano"], logo: "https://upload.wikimedia.org/wikipedia/en/1/17/Rayo_Vallecano_logo.svg" },
+      { keys: ["zaragoza", "real zaragoza"], logo: "https://upload.wikimedia.org/wikipedia/en/5/59/Real_Zaragoza_logo.svg" }
     ];
 
     let items = [];
@@ -676,10 +689,12 @@
 
     const statusLine = document.getElementById("statusLine");
     const barcaSection = document.getElementById("barcaSection");
+    const laligaSection = document.getElementById("laligaSection");
     const laligaGrid = document.getElementById("laligaGrid");
     const laligaCount = document.getElementById("laligaCount");
-    const sportsList = document.getElementById("sportsList");
-    const activeGroupLabel = document.getElementById("activeGroupLabel");
+    const menuSection = document.getElementById("menuSection");
+    const menuSectionTitle = document.getElementById("menuSectionTitle");
+    const menuItemsList = document.getElementById("menuItemsList");
     const groupsContainer = document.getElementById("groupsContainer");
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("backdrop");
@@ -694,12 +709,16 @@
       backdrop.classList.remove("open");
     }
 
-    document.getElementById("miTvBtn").addEventListener("click", openDrawer);
+    document.getElementById("menuBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
-
-    document.getElementById("topReloadBtn").addEventListener("click", () => loadPlaylist());
     document.getElementById("dockReloadBtn").addEventListener("click", () => loadPlaylist());
+
+    document.getElementById("clearGroupBtn").addEventListener("click", () => {
+      selectedGroup = "";
+      syncGroupChips();
+      render();
+    });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value.trim().toLowerCase();
@@ -720,7 +739,9 @@
 
     function syncGroupChips() {
       document.querySelectorAll(".comp-chip").forEach((c) => {
-        c.classList.toggle("active", c.dataset.group === selectedGroup);
+        if (c.dataset.group !== undefined) {
+          c.classList.toggle("active", c.dataset.group === selectedGroup);
+        }
       });
     }
 
@@ -735,10 +756,12 @@
 
         if (line.startsWith("#EXTINF:")) {
           const groupMatch = line.match(/group-title="([^"]*)"/i);
+          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
           const commaIdx = line.indexOf(",");
           const title = commaIdx !== -1 ? line.slice(commaIdx + 1).trim() : "Evento deportivo";
           const group = groupMatch ? groupMatch[1].trim() : "General";
-          current = { title, group, url: "" };
+          const logo = logoMatch ? logoMatch[1].trim() : "";
+          current = { title, group, logo, url: "" };
         } else if (!line.startsWith("#") && current) {
           current.url = line;
           parsed.push(current);
@@ -763,7 +786,7 @@
           lastErr = err;
         }
       }
-      throw lastErr || new Error("No se pudo conectar con los proxies");
+      throw lastErr || new Error("No se pudo conectar");
     }
 
     function isBarcaItem(it) {
@@ -778,21 +801,22 @@
       return txt.includes("laliga") || txt.includes("la liga") || txt.includes("primera division") || txt.includes("primera división");
     }
 
-    function getSportIcon(it) {
-      const txt = `${it.title} ${it.group}`.toLowerCase();
-      if (txt.includes("tenis") || txt.includes("davis") || txt.includes("atp") || txt.includes("wta")) return "🎾";
-      if (txt.includes("acb") || txt.includes("baloncesto") || txt.includes("nba") || txt.includes("basket")) return "🏀";
-      if (txt.includes("f1") || txt.includes("formula 1") || txt.includes("fórmula 1") || txt.includes("moto")) return "🏎️";
-      if (txt.includes("golf")) return "⛳";
-      return "⚽";
+    function findTeamLogo(teamName, explicitLogo = "") {
+      if (explicitLogo && /^https?:\/\//i.test(explicitLogo)) {
+        return explicitLogo;
+      }
+      const lower = (teamName || "").toLowerCase();
+      const match = TEAM_LOGOS.find((entry) => entry.keys.some((k) => lower.includes(k)));
+      return match ? match.logo : "";
     }
 
     function splitTeams(title) {
-      const parts = title.split(/\s+vs\.?\s+|\s+-\s+/i);
+      const clean = title.replace(/^p\d+\s*[-:]\s*/i, "").trim();
+      const parts = clean.split(/\s+vs\.?\s+|\s+-\s+/i);
       if (parts.length >= 2) {
         return { home: parts[0].trim(), away: parts[1].trim() };
       }
-      return { home: title, away: "" };
+      return { home: clean, away: "" };
     }
 
     function initials(name) {
@@ -801,6 +825,15 @@
       if (!words.length) return "TV";
       if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
       return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    function renderCrest(teamName, sizeClass, explicitLogo = "") {
+      const logoUrl = findTeamLogo(teamName, explicitLogo);
+      const safeFallback = esc(initials(teamName));
+      if (logoUrl) {
+        return `<div class="${sizeClass}"><img src="${escAttr(logoUrl)}" alt="${escAttr(teamName)}" loading="lazy" onerror="this.remove();this.parentElement.textContent='${escJs(safeFallback)}';" /></div>`;
+      }
+      return `<div class="${sizeClass}">${safeFallback}</div>`;
     }
 
     function openStream(url) {
@@ -839,16 +872,43 @@
         ? items.filter((it) => `${it.title} ${it.group}`.toLowerCase().includes(searchQuery))
         : items;
 
-      const scoped = selectedGroup
-        ? bySearch.filter((it) => it.group === selectedGroup)
-        : bySearch;
+      if (selectedGroup) {
+        barcaSection.style.display = "none";
+        laligaSection.style.display = "none";
+        menuSection.style.display = "block";
+        menuSectionTitle.textContent = `🏆 ${selectedGroup.toUpperCase()}`;
+
+        const groupItems = bySearch.filter((it) => it.group === selectedGroup);
+        if (!groupItems.length) {
+          menuItemsList.innerHTML = `<div class="empty-state">No hay eventos disponibles en esta competición.</div>`;
+        } else {
+          menuItemsList.innerHTML = groupItems.map((ev) => {
+            const t = splitTeams(ev.title);
+            return `
+              <div class="stream-row">
+                <div class="stream-left">
+                  ${renderCrest(t.home || ev.title, "row-thumb", ev.logo)}
+                  <div style="min-width:0;">
+                    <div class="stream-title">${esc(ev.title)}</div>
+                    <div class="stream-sub">${esc(ev.group)}</div>
+                  </div>
+                </div>
+                <button class="play-circle" aria-label="Reproducir" onclick="openStream('${escJs(ev.url)}')">▶</button>
+              </div>
+            `;
+          }).join("");
+        }
+        return;
+      }
+
+      menuSection.style.display = "none";
+      barcaSection.style.display = "block";
+      laligaSection.style.display = "block";
 
       const barcaMatches = bySearch.filter(isBarcaItem).slice(0, 3);
       const heroMatch = barcaMatches[0] || null;
-      const laligaMatches = scoped.filter(isLaLigaPrimeraItem);
-      const otherMatches = scoped.filter((it) => !isLaLigaPrimeraItem(it));
+      const laligaMatches = bySearch.filter(isLaLigaPrimeraItem);
 
-      // Render Hero Barça
       if (heroMatch) {
         const teams = splitTeams(heroMatch.title);
         barcaSection.innerHTML = `
@@ -860,7 +920,7 @@
             </div>
             <div class="matchup-row">
               <div>
-                <div class="team-crest">${esc(initials(teams.home))}</div>
+                ${renderCrest(teams.home, "crest-box", heroMatch.logo)}
                 <div class="team-name">${esc(teams.home)}</div>
               </div>
               <div class="vs-center">
@@ -868,7 +928,7 @@
                 <div class="vs-sub">EN DIRECTO</div>
               </div>
               <div>
-                <div class="team-crest">${esc(initials(teams.away || "RIVAL"))}</div>
+                ${renderCrest(teams.away || "RIVAL", "crest-box")}
                 <div class="team-name">${esc(teams.away || "Partido destacado")}</div>
               </div>
             </div>
@@ -889,7 +949,6 @@
         `;
       }
 
-      // Render La Liga
       laligaCount.textContent = laligaMatches.length ? `${laligaMatches.length} disponibles` : "";
       if (laligaMatches.length) {
         laligaGrid.innerHTML = laligaMatches.slice(0, 6).map((m) => {
@@ -898,7 +957,7 @@
             <div class="mini-card">
               <div class="mini-teams">
                 <div>
-                  <div class="mini-crest">${esc(initials(t.home))}</div>
+                  ${renderCrest(t.home, "mini-crest", m.logo)}
                   <div class="mini-name">${esc(t.home)}</div>
                 </div>
                 <div>
@@ -906,7 +965,7 @@
                   <div class="mini-score">VS</div>
                 </div>
                 <div>
-                  <div class="mini-crest">${esc(initials(t.away || "LIGA"))}</div>
+                  ${renderCrest(t.away || "LIGA", "mini-crest")}
                   <div class="mini-name">${esc(t.away || m.title)}</div>
                 </div>
               </div>
@@ -918,29 +977,6 @@
       } else {
         laligaGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No hay partidos de La Liga Primera en este momento.</div>`;
       }
-
-      // Render Otros Deportes
-      activeGroupLabel.textContent = selectedGroup ? `Filtro: ${selectedGroup}` : currentTab.toUpperCase();
-      const listToShow = currentTab === "barca" && !selectedGroup
-        ? [...barcaMatches.slice(1), ...otherMatches.slice(0, 5)]
-        : otherMatches.slice(0, 12);
-
-      if (listToShow.length) {
-        sportsList.innerHTML = listToShow.map((ev) => `
-          <div class="sport-row">
-            <div class="sport-left">
-              <div class="sport-emoji">${getSportIcon(ev)}</div>
-              <div style="min-width:0;">
-                <div class="sport-title">${esc(ev.title)}</div>
-                <div class="sport-sub">${esc(ev.group)}</div>
-              </div>
-            </div>
-            <button class="play-circle" aria-label="Reproducir" onclick="openStream('${escJs(ev.url)}')">▶</button>
-          </div>
-        `).join("");
-      } else {
-        sportsList.innerHTML = `<div class="empty-state">No se encontraron eventos deportivos con ese filtro.</div>`;
-      }
     }
 
     function esc(s = "") {
@@ -949,12 +985,16 @@
       }[m]));
     }
 
+    function escAttr(s = "") {
+      return esc(s);
+    }
+
     function escJs(s = "") {
       return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     async function loadPlaylist() {
-      statusLine.textContent = "Cargando playlist...";
+      statusLine.textContent = "Cargando lista...";
       try {
         const raw = await fetchPlaylist(PLAYLIST_URL);
         items = parseM3U(raw);
