@@ -334,7 +334,10 @@ async function loadPlaylist() {
   try {
     const raw = await fetchPlaylist(PLAYLIST_URL);
     items = parseM3U(raw).filter(isSportsItem).map((item) => {
-      if (/^(?:efl cup|carabao cup)$/i.test(item.group)) item.group = "Carabao Cup";
+      const normalizedGroup = String(item.group || "").trim().replace(/\s+/g, " ");
+      if (/^(?:f[uú]tbol\s+)?(?:efl\s+cup|carabao(?:\s+cup)?)$/i.test(normalizedGroup)) {
+        item.group = "Carabao Cup";
+      }
       return item;
     });
     buildGroups(items);
