@@ -107,12 +107,17 @@ function isLaLigaPrimeraItem(it) {
   return txt.includes("laliga") || txt.includes("la liga") || txt.includes("primera division") || txt.includes("primera división");
 }
 
+function getTransmissionName(title) {
+  const match = String(title || "").match(/\s+-\s+(Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i);
+  return match ? match[1].trim() : "";
+}
+
 function cleanMatchTitle(title) {
   return String(title || "")
     .replace(/^[^\p{L}\p{N}]+/u, "")
     .replace(/^P\d+\s*[-:]\s*/i, "")
     .replace(/^(?:carabao cup|efl cup|copa del rey|laliga|la liga|uefa champions league|champions league|europa league)\s*:\s*/i, "")
-    .replace(/\s+-\s+(?:Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN|Movistar(?:\s+Deportes)?|TNT Sports?)\s*$/i, "")
+    .replace(/\s+-\s+(?:Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i, "")
     .trim();
 }
 function splitTeams(title) {
@@ -134,7 +139,8 @@ function renderMatchOptions(alternatives) {
   if (!alternatives.length) return "";
   const rows = alternatives.map((item, index) => {
     const label = getStreamOptionLabel(item, index, alternatives.length);
-    return '<div class="stream-row option-row"><div class="stream-left"><div class="option-icon">▶</div><div style="min-width:0;"><div class="stream-title">' + esc(label) + '</div><div class="stream-sub">' + esc(item.group) + '</div></div></div><button class="play-circle" aria-label="Reproducir ' + esc(label) + '" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">▶</button></div>';
+    const transmission = getTransmissionName(item.title) || item.group;
+    return '<div class="stream-row option-row"><div class="stream-left"><div class="option-icon">▶</div><div style="min-width:0;"><div class="stream-title">' + esc(label) + '</div><div class="stream-sub">' + esc(transmission) + '</div></div></div><button class="play-circle" aria-label="Reproducir ' + esc(label) + '" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">▶</button></div>';
   }).join("");
   return '<section class="match-options"><div class="section-header"><div class="section-title">OTRAS OPCIONES DE ESTE PARTIDO</div><div class="section-meta">' + alternatives.length + ' canales</div></div><div class="options-list">' + rows + '</div></section>';
 }
@@ -183,12 +189,16 @@ function renderFixtureRows(list) {
     const teams = splitTeams(title);
     const options = streams.length > 1
       ? '<div class="stream-sub">' + streams.length + ' opciones disponibles</div>' +
-        streams.map((item, index) => '<button class="comp-chip" style="width:auto;margin:5px 5px 0 0;" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">P' + (index + 1) + '</button>').join("")
+        streams.map((item, index) => {
+          const transmission = getTransmissionName(item.title) || item.group;
+          return '<div style="display:inline-flex;align-items:center;gap:6px;margin:5px 8px 0 0;"><button class="comp-chip" style="width:auto;margin:0;" data-stream-url="' + esc(item.url) + '" onclick="openStream(this.dataset.streamUrl)">P' + (index + 1) + '</button><span class="stream-sub">' + esc(transmission) + '</span></div>';
+        }).join("")
       : '';
+    const transmission = getTransmissionName(first.title) || first.group;
     return '<div class="stream-row"><div class="stream-left">' +
       renderTeamBadge(teams.home || title, "row-thumb", first.logo) +
       '<div style="min-width:0;"><div class="stream-title">' + esc(title) + '</div>' +
-      '<div class="stream-sub">' + esc(first.group) + '</div>' + options +
+      (streams.length === 1 ? '<div class="stream-sub">' + esc(transmission) + '</div>' : '') + options +
       '</div></div>' +
       (streams.length === 1 ? '<button class="play-circle" aria-label="Reproducir" data-stream-url="' + esc(first.url) + '" onclick="openStream(this.dataset.streamUrl)">▶</button>' : '') +
       '</div>';
