@@ -1,30 +1,45 @@
-// Diccionario de escudos / logos por equipo o competición
+// Escudos de equipos. Las URL proceden del CDN público de football-data.org.
+// Las claves son alias normalizados para admitir nombres distintos en la lista M3U.
 const TEAM_LOGOS = {
-  barcelona: "",
-  "fc barcelona": "",
-  barca: "",
-  "barça": "",
-  "real madrid": "",
-  madrid: "",
-  atletico: "",
-  "atlético": "",
-  athletic: "",
-  betis: "",
-  villarreal: "",
-  sevilla: "",
-  "real sociedad": "",
-  valencia: "",
-  girona: "",
-  osasuna: "",
-  celta: "",
-  getafe: "",
-  mallorca: "",
-  alaves: "",
-  "alavés": "",
-  espanyol: "",
-  rayo: "",
-  zaragoza: ""
+  // LaLiga
+  "fc barcelona": "https://crests.football-data.org/81.png",
+  barcelona: "https://crests.football-data.org/81.png",
+  barca: "https://crests.football-data.org/81.png",
+  "real madrid": "https://crests.football-data.org/86.png",
+  "atletico madrid": "https://crests.football-data.org/78.png",
+  atletico: "https://crests.football-data.org/78.png",
+  "athletic club": "https://crests.football-data.org/77.png",
+  athletic: "https://crests.football-data.org/77.png",
+  "real betis": "https://crests.football-data.org/90.png",
+  betis: "https://crests.football-data.org/90.png",
+  villarreal: "https://crests.football-data.org/94.png",
+  "sevilla fc": "https://crests.football-data.org/559.png",
+  sevilla: "https://crests.football-data.org/559.png",
+  "real sociedad": "https://crests.football-data.org/92.png",
+  valencia: "https://crests.football-data.org/95.png",
+  girona: "https://crests.football-data.org/298.png",
+  osasuna: "https://crests.football-data.org/79.png",
+  celta: "https://crests.football-data.org/558.png",
+  "celta vigo": "https://crests.football-data.org/558.png",
+  getafe: "https://crests.football-data.org/82.png",
+  mallorca: "https://crests.football-data.org/89.png",
+  alaves: "https://crests.football-data.org/263.png",
+  espanyol: "https://crests.football-data.org/80.png",
+  "rayo vallecano": "https://crests.football-data.org/87.png",
+  rayo: "https://crests.football-data.org/87.png"
 };
+
+function normalizeTeamName(name = "") {
+  return String(name)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/^p\d+\s*[-:]\s*/i, "")
+    .replace(/\b(fc|cf|sc|ud|sd|rcd|club|deportivo)\b/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
 
 function getInitials(name = "") {
   const clean = String(name)
@@ -41,10 +56,16 @@ function findLogoUrl(teamName = "", fallbackLogo = "") {
   if (fallbackLogo && /^https?:\/\//i.test(fallbackLogo)) {
     return fallbackLogo;
   }
-  const lower = String(teamName).toLowerCase();
-  for (const [key, url] of Object.entries(TEAM_LOGOS)) {
-    if (url && lower.includes(key)) {
-      return url;
+
+  const normalized = normalizeTeamName(teamName);
+  if (!normalized) return "";
+
+  // Prioriza los nombres más específicos para evitar coincidencias ambiguas.
+  const aliases = Object.keys(TEAM_LOGOS).sort((a, b) => b.length - a.length);
+  for (const alias of aliases) {
+    const key = normalizeTeamName(alias);
+    if (normalized === key || normalized.includes(key)) {
+      return TEAM_LOGOS[alias];
     }
   }
   return "";
