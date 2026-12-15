@@ -37,9 +37,11 @@ function parseUpcomingMatch(html) {
   const currentYear = Number(new Intl.DateTimeFormat("en", {
     timeZone: "Europe/Madrid", year: "numeric"
   }).format(now));
-  const today = new Intl.DateTimeFormat("en-CA", {
+  const todayParts = new Intl.DateTimeFormat("en", {
     timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit"
-  }).format(now);
+  }).formatToParts(now);
+  const todayValues = Object.fromEntries(todayParts.map((part) => [part.type, part.value]));
+  const today = `${todayValues.year}-${todayValues.month}-${todayValues.day}`;
 
   const venues = [
     "Spotify Camp Nou", "Stage Front Stadium", "El Sadar", "Mendizorroza",
@@ -58,7 +60,7 @@ function parseUpcomingMatch(html) {
     const day = Number(dateMatch[1]);
     const month = MONTHS[dateMatch[2].toLowerCase()];
     let year = currentYear;
-    if (month < currentMonth - 1) year += 1;
+    if (month < currentMonth) year += 1;
     const date = new Date(Date.UTC(year, month, day));
     const dateString = date.toISOString().slice(0, 10);
     if (dateString < today) continue;
