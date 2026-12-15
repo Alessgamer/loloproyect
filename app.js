@@ -111,6 +111,7 @@ function cleanMatchTitle(title) {
   return String(title || "")
     .replace(/^[^\p{L}\p{N}]+/u, "")
     .replace(/^P\d+\s*[-:]\s*/i, "")
+    .replace(/^(?:carabao cup|efl cup|copa del rey|laliga|la liga|uefa champions league|champions league|europa league)\s*:\s*/i, "")
     .replace(/\s+-\s+(?:Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN|Movistar(?:\s+Deportes)?|TNT Sports?)\s*$/i, "")
     .trim();
 }
@@ -118,7 +119,7 @@ function splitTeams(title) {
   const clean = cleanMatchTitle(title);
   const parts = clean.split(/\s+vs\.?\s+/i);
   if (parts.length < 2) return { home: clean, away: "" };
-  const home = parts[0].replace(/^(?:copa del rey|laliga|la liga|uefa champions league|champions league|europa league)\s*:\s*/i, "").trim();
+  const home = parts[0].replace(/^(?:carabao cup|efl cup|copa del rey|laliga|la liga|uefa champions league|champions league|europa league)\s*:\s*/i, "").trim();
   const away = parts.slice(1).join(" vs ").replace(/\s+-\s+(?:disney\s*\+?|espn(?:\s+deportes|\s*\+)?|dazn|movistar(?:\s+deportes)?|tnt sports?)\s*$/i, "").trim();
   return { home, away };
 }
@@ -256,7 +257,7 @@ function render() {
             <div class="team-name">${esc(teams.away || "Partido destacado")}</div>
           </div>
         </div>
-        <div class="hero-comp">🏆 ${esc(heroMatch.group)} · ${esc(heroMatch.title)}</div>
+        <div class="hero-comp">🏆 ${esc(heroMatch.group)}</div>
         <button class="btn-gold-wide" onclick="openStream('${escJs(heroMatch.url)}')">▶ ${alternatives.length ? "VER PARTIDO · P1" : "VER PARTIDO EN DIRECTO"}</button>
         ${renderMatchOptions(alternatives)}
       </article>
