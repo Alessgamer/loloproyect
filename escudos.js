@@ -2,6 +2,8 @@
 // Las claves son alias normalizados para admitir nombres distintos en la lista M3U.
 const TEAM_LOGOS = {
   // LaLiga
+  "real zaragoza": "https://assets.football-logos.cc/logos/spain/256x256/zaragoza.9f833698.png",
+  zaragoza: "https://assets.football-logos.cc/logos/spain/256x256/zaragoza.9f833698.png",
   "fc barcelona": "https://crests.football-data.org/81.png",
   barcelona: "https://crests.football-data.org/81.png",
   barca: "https://crests.football-data.org/81.png",
@@ -36,7 +38,7 @@ function normalizeTeamName(name = "") {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/^p\d+\s*[-:]\s*/i, "")
-    .replace(/\b(fc|cf|sc|ud|sd|rcd|club|deportivo)\b/g, " ")
+    .replace(/\b(fc|cf|sc|ud|sd|rcd|cd|club|deportivo)\b/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
