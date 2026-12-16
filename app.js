@@ -98,6 +98,12 @@ function isSportsItem(it) {
 
 function isBarcaItem(it) {
   const txt = `${it.title} ${it.group}`.toLowerCase();
+
+  // No confundir al primer equipo masculino con el Barça Femení.
+  // Los partidos femeninos siguen en sus competiciones; solo se excluyen del destacado principal.
+  const womensMatch = /\b(?:fem|femenin[oa]s?|women'?s?|woman|liga f|uwcl)\b/i.test(txt);
+  if (womensMatch) return false;
+
   return txt.includes("barça") || txt.includes("barca") || txt.includes("fc barcelona") || txt.includes("barcelona");
 }
 
