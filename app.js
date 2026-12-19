@@ -371,33 +371,33 @@ function render() {
   });
   const uniqueLaLigaMatches = [...laligaFixtures.values()];
 
-  laligaCount.textContent = uniqueLaLigaMatches.length ? \`\${uniqueLaLigaMatches.length} partidos\` : "";
+  laligaCount.textContent = uniqueLaLigaMatches.length ? `${uniqueLaLigaMatches.length} partidos` : "";
   if (uniqueLaLigaMatches.length) {
     laligaGrid.innerHTML = uniqueLaLigaMatches.slice(0, 6).map((streams) => {
       const primary = streams.find((item) => getTransmissionName(item.title)) || streams[0];
       const t = splitTeams(primary.title);
       const providers = [...new Set(streams.map((item) => getTransmissionName(item.title)).filter(Boolean))];
       const providerLabel = providers.length ? providers.join(" · ") : "Transmisión disponible";
-      return \`
+      return `
         <div class="mini-card">
           <div class="mini-teams">
             <div>
-              \${renderTeamBadge(t.home, "mini-crest", primary.logo)}
-              <div class="mini-name">\${esc(t.home)}</div>
+              ${renderTeamBadge(t.home, "mini-crest", primary.logo)}
+              <div class="mini-name">${esc(t.home)}</div>
             </div>
             <div>
               <div class="mini-live">EN DIRECTO</div>
               <div class="mini-score">VS</div>
             </div>
             <div>
-              \${renderTeamBadge(t.away || "LIGA", "mini-crest")}
-              <div class="mini-name">\${esc(t.away || primary.title)}</div>
+              ${renderTeamBadge(t.away || "LIGA", "mini-crest")}
+              <div class="mini-name">${esc(t.away || primary.title)}</div>
             </div>
           </div>
-          <div class="mini-channel">\${esc(providerLabel)}</div>
-          <button class="btn-gold-sm" onclick="openStream('\${escJs(primary.url)}')">▶ VER TRANSMISIÓN</button>
+          <div class="mini-channel">${esc(providerLabel)}</div>
+          <button class="btn-gold-sm" onclick="openStream('${escJs(primary.url)}')">▶ VER TRANSMISIÓN</button>
         </div>
-      \`;
+      `;
     }).join("");
   } else {
     laligaGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No hay partidos de La Liga Primera en este momento.</div>`;
