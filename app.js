@@ -291,7 +291,7 @@ function render() {
 
   const barcaMatches = bySearch.filter(isBarcaItem);
   const heroMatch = barcaMatches[0] || null;
-  const laligaMatches = bySearch.filter(isLaLigaPrimeraItem);
+  const heroFixtureKey = heroMatch ? getFixtureKey(heroMatch) : "";\n  const laligaMatches = bySearch.filter(isLaLigaPrimeraItem).filter((item) => {\n    // El partido del Barça ya ocupa el destacado superior: no repetirlo abajo.\n    return !heroFixtureKey || getFixtureKey(item) !== heroFixtureKey;\n  });
 
   if (heroMatch) {
     const teams = splitTeams(heroMatch.title);
