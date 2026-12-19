@@ -115,7 +115,7 @@ function isLaLigaPrimeraItem(it) {
 }
 
 function getTransmissionName(title) {
-  const match = String(title || "").match(/\s+-\s+(Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i);
+  const match = String(title || "").match(/\s+-\s+(Disney\s*\+?|ESPN(?:\s*(?:\d+|Deportes|\+))?|D\s*Sports(?:\s+PE)?|DSports(?:\s+PE)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i);
   return match ? match[1].trim() : "";
 }
 
@@ -366,7 +366,7 @@ function render() {
               <div class="mini-name">${esc(t.away || m.title)}</div>
             </div>
           </div>
-          <div class="mini-channel">${esc(m.group)}</div>
+          <div class="mini-channel">${esc(getTransmissionName(m.title) || "LaLiga")}</div>
           <button class="btn-gold-sm" onclick="openStream('${escJs(m.url)}')">▶ VER TRANSMISIÓN</button>
         </div>
       `;
