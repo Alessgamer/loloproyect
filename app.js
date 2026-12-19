@@ -124,7 +124,7 @@ function cleanMatchTitle(title) {
     .replace(/^[^\p{L}\p{N}]+/u, "")
     .replace(/^P\d+\s*[-:]\s*/i, "")
     .replace(/^(?:carabao cup|efl cup|copa del rey|laliga|la liga|uefa champions league|champions league|europa league)\s*:\s*/i, "")
-    .replace(/\s+-\s+(?:Disney\s*\+?|ESPN(?:\s+Deportes|\s*\+)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i, "")
+    .replace(/\s+-\s+(?:Disney\s*\+?|ESPN(?:\s*(?:\d+|Deportes|\+))?|D\s*Sports(?:\s+PE)?|DSports(?:\s+PE)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i, "")
     .trim();
 }
 function splitTeams(title) {
