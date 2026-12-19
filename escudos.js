@@ -41,7 +41,7 @@ function normalizeTeamName(name = "") {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/^p\d+\s*[-:]\s*/i, "")
-    .replace(/\b(fc|cf|sc|ud|sd|rcd|cd|club|deportivo)\b/g, " ")
+    .replace(/\b(fc|cf|sc|ud|sd|rcd|cd|club|deportivo|de)\b/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
@@ -62,6 +62,9 @@ function findLogoUrl(teamName = "", fallbackLogo = "") {
   // Primero busca el escudo real del equipo: tvg-logo suele ser el logo
   // del canal o del evento y no debe sustituir al escudo del club.
   if (normalized) {
+    if (normalized.includes("racing") && normalized.includes("santander")) {
+      return TEAM_LOGOS["racing santander"];
+    }
     const aliases = Object.keys(TEAM_LOGOS).sort((a, b) => b.length - a.length);
     for (const alias of aliases) {
       const key = normalizeTeamName(alias);
