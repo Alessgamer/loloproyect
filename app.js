@@ -115,8 +115,25 @@ function isLaLigaPrimeraItem(it) {
 }
 
 function getTransmissionName(title) {
-  const match = String(title || "").match(/\s+-\s+(Disney\s*\+?|ESPN(?:\s*(?:\d+|Deportes|\+))?|D\s*Sports(?:\s+PE)?|DSports(?:\s+PE)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i);
-  return match ? match[1].trim() : "";
+  const match = String(title || "").match(/\s+-\s+(Disney\s*\+?|ESPN(?:\s*(?:\d+|Deportes|Premium|\+))?|D\s*Sports(?:\s+PE)?|DSports(?:\s+PE)?|DAZN(?:\s+1|\s+2)?|Movistar(?:\s+Deportes)?|TNT Sports?(?:\s+1|\s+2)?|beIN Sports(?:\s+\w+)?|M\.? ?Deportes(?:\s+\d+)?|Vamos)\s*$/i);
+  if (!match) return "";
+  const raw = match[1].trim().replace(/\s+/g, " ");
+  const key = raw.toLowerCase();
+  const names = {
+    "dsports": "DSports",
+    "d sports": "DSports",
+    "dsports pe": "DSports Perú",
+    "d sports pe": "DSports Perú",
+    "espn3": "ESPN 3",
+    "espn 3": "ESPN 3",
+    "espn2": "ESPN 2",
+    "espn 2": "ESPN 2",
+    "espn+": "ESPN+",
+    "espn +": "ESPN+",
+    "disney+": "Disney+",
+    "disney +": "Disney+"
+  };
+  return names[key] || raw;
 }
 
 function cleanMatchTitle(title) {
@@ -346,15 +363,26 @@ function render() {
     `;
   }
 
-  laligaCount.textContent = laligaMatches.length ? `${laligaMatches.length} disponibles` : "";
-  if (laligaMatches.length) {
-    laligaGrid.innerHTML = laligaMatches.slice(0, 6).map((m) => {
-      const t = splitTeams(m.title);
+  const laligaFixtures = new Map();
+  laligaMatches.forEach((item) => {
+    const key = getFixtureKey(item) || item.url;
+    if (!laligaFixtures.has(key)) laligaFixtures.set(key, []);
+    laligaFixtures.get(key).push(item);
+  });
+  const uniqueLaLigaMatches = [...laligaFixtures.values()];
+
+  laligaCount.textContent = uniqueLaLigaMatches.length ? `${uniqueLaLigaMatches.length} partidos` : "";
+  if (uniqueLaLigaMatches.length) {
+    laligaGrid.innerHTML = uniqueLaLigaMatches.slice(0, 6).map((streams) => {
+      const primary = streams.find((item) => getTransmissionName(item.title)) || streams[0];
+      const t = splitTeams(primary.title);
+      const providers = [...new Set(streams.map((item) => getTransmissionName(item.title)).filter(Boolean))];
+      const providerLabel = providers.length ? providers.join(" · ") : "Transmisión disponible";
       return `
         <div class="mini-card">
           <div class="mini-teams">
             <div>
-              ${renderTeamBadge(t.home, "mini-crest", m.logo)}
+              ${renderTeamBadge(t.home, "mini-crest", primary.logo)}
               <div class="mini-name">${esc(t.home)}</div>
             </div>
             <div>
@@ -363,11 +391,11 @@ function render() {
             </div>
             <div>
               ${renderTeamBadge(t.away || "LIGA", "mini-crest")}
-              <div class="mini-name">${esc(t.away || m.title)}</div>
+              <div class="mini-name">${esc(t.away || primary.title)}</div>
             </div>
           </div>
-          <div class="mini-channel">${esc(getTransmissionName(m.title) || "LaLiga")}</div>
-          <button class="btn-gold-sm" onclick="openStream('${escJs(m.url)}')">▶ VER TRANSMISIÓN</button>
+          <div class="mini-channel">${esc(providerLabel)}</div>
+          <button class="btn-gold-sm" onclick="openStream('${escJs(primary.url)}')">▶ VER TRANSMISIÓN</button>
         </div>
       `;
     }).join("");
