@@ -1,4 +1,4 @@
-# LoloIPTV
+# Lolo
 
 Interfaz web deportiva en negro y dorado pensada para usar desde el móvil y abrir transmisiones de forma sencilla.
 
